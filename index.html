@@ -1,441 +1,535 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Prashant Kumar | Full Stack Developer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --bg:#0a0a14;
-  --bg2:#111122;
-  --primary:#6366f1;
-  --accent:#22d3ee;
-  --pink:#ec4899;
-  --text:#e5e7eb;
-  --muted:#9ca3af;
-  --card:rgba(255,255,255,0.04);
-  --border:rgba(255,255,255,0.08);
-  --shadow:rgba(0,0,0,0.3);
-}
-[data-theme="light"]{
-  --bg:#f5f7fb;
-  --bg2:#ffffff;
-  --primary:#6366f1;
-  --accent:#0891b2;
-  --pink:#db2777;
-  --text:#1f2937;
-  --muted:#6b7280;
-  --card:rgba(255,255,255,0.7);
-  --border:rgba(0,0,0,0.08);
-  --shadow:rgba(99,102,241,0.15);
-}
-html{scroll-behavior:smooth;}
-body{
-  font-family:'Poppins',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  overflow-x:hidden;
-  line-height:1.6;
-  transition:background .5s ease,color .5s ease;
-}
-
-/* Particles canvas */
-#particles{position:fixed;inset:0;z-index:-2;}
-
-/* Animated gradient bg */
-.bg-blur{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
-.bg-blur::before,.bg-blur::after{
-  content:"";position:absolute;width:500px;height:500px;border-radius:50%;
-  filter:blur(120px);opacity:.25;animation:float 12s ease-in-out infinite;
-}
-.bg-blur::before{background:var(--primary);top:-100px;left:-100px;}
-.bg-blur::after{background:var(--accent);bottom:-100px;right:-100px;animation-delay:-6s;}
-@keyframes float{0%,100%{transform:translate(0,0);}50%{transform:translate(80px,80px);}}
-
-/* Custom cursor */
-.cursor{position:fixed;width:20px;height:20px;border:2px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .2s,background .2s,width .2s,height .2s;mix-blend-mode:difference;}
-.cursor.hover{width:50px;height:50px;background:var(--accent);}
-@media(max-width:768px){.cursor{display:none;}}
-
-/* Navbar */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.2rem 5%;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(15px);background:var(--card);border-bottom:1px solid var(--border);}
-.logo{font-family:'Space Grotesk';font-size:1.5rem;font-weight:700;background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.nav-right{display:flex;align-items:center;gap:1.5rem;}
-.nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{color:var(--text);text-decoration:none;font-weight:500;font-size:.95rem;position:relative;transition:.3s;}
-.nav-links a::after{content:"";position:absolute;bottom:-5px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .3s;}
-.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
-.nav-links a:hover{color:var(--accent);}
-
-/* Theme toggle */
-.theme-btn{
-  width:50px;height:26px;background:var(--card);border:1px solid var(--border);
-  border-radius:50px;cursor:pointer;position:relative;transition:.4s;flex-shrink:0;
-}
-.theme-btn::before{
-  content:"🌙";position:absolute;width:22px;height:22px;border-radius:50%;
-  background:linear-gradient(135deg,var(--primary),var(--accent));
-  top:1px;left:1px;display:flex;align-items:center;justify-content:center;
-  font-size:.7rem;transition:.4s;
-}
-[data-theme="light"] .theme-btn::before{transform:translateX(24px);content:"☀️";}
-
-.menu-btn{display:none;font-size:1.4rem;background:none;border:none;color:var(--text);cursor:pointer;}
-@media(max-width:768px){
-  .nav-links{position:fixed;top:70px;right:-100%;flex-direction:column;background:var(--bg2);backdrop-filter:blur(20px);width:75%;height:100vh;padding:2rem;transition:.4s;border-left:1px solid var(--border);}
-  .nav-links.show{right:0;}
-  .menu-btn{display:block;}
-  .nav-right{gap:1rem;}
-}
-
-/* Sections */
-section{padding:6rem 8% 4rem;min-height:100vh;display:flex;flex-direction:column;justify-content:center;}
-@media(max-width:768px){section{padding:5rem 5% 3rem;}}
-.section-title{font-family:'Space Grotesk';font-size:clamp(2rem,5vw,3rem);font-weight:700;margin-bottom:.6rem;text-align:center;}
-.section-title span{background:linear-gradient(90deg,var(--primary),var(--accent),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.section-sub{text-align:center;color:var(--muted);margin-bottom:3rem;}
-
-/* HERO */
-#home{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap;}
-.hero-text{flex:1;min-width:300px;}
-.hero-text h4{color:var(--accent);font-weight:500;letter-spacing:2px;margin-bottom:.8rem;animation:slideUp .8s ease;}
-.hero-text h1{font-family:'Space Grotesk';font-size:clamp(2.2rem,6vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:1rem;animation:slideUp 1s ease;}
-.hero-text h1 span{background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.typed{font-size:clamp(1rem,3vw,1.6rem);font-weight:600;color:var(--accent);margin-bottom:1.2rem;min-height:2rem;}
-.typed::after{content:"|";animation:blink 1s infinite;color:var(--pink);}
-@keyframes blink{50%{opacity:0;}}
-.hero-text p{color:var(--muted);max-width:550px;margin-bottom:2rem;animation:slideUp 1.2s ease;}
-.btn-group{display:flex;gap:1rem;flex-wrap:wrap;animation:slideUp 1.4s ease;}
-.btn{padding:.85rem 1.8rem;border-radius:50px;font-weight:600;text-decoration:none;cursor:pointer;border:none;font-size:.9rem;transition:.4s;display:inline-flex;align-items:center;gap:.5rem;}
-.btn-primary{background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff;box-shadow:0 8px 25px rgba(99,102,241,.4);}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(34,211,238,.5);}
-.btn-outline{border:2px solid var(--border);color:var(--text);background:transparent;}
-.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
-
-.hero-img{flex:1;min-width:280px;display:flex;justify-content:center;}
-.avatar{width:clamp(240px,40vw,340px);height:clamp(240px,40vw,340px);border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent),var(--pink));padding:6px;animation:floatY 4s ease-in-out infinite;position:relative;box-shadow:0 25px 70px rgba(34,211,238,.18);}
-.avatar::before{content:"";position:absolute;inset:-15px;border:2px dashed var(--accent);border-radius:50%;animation:spin 20s linear infinite;opacity:.4;}
-.avatar::after{content:"";position:absolute;inset:6px;border-radius:50%;box-shadow:inset 0 -35px 55px rgba(10,10,20,.25),inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:none;}
-.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 24%;background:var(--bg2);display:block;}
-@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
-@keyframes spin{to{transform:rotate(360deg);}}
-@keyframes slideUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
-
-.socials{display:flex;gap:1rem;margin-top:1.8rem;flex-wrap:wrap;}
-.socials a{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text);text-decoration:none;transition:.4s;}
-.socials a:hover{background:linear-gradient(135deg,var(--primary),var(--accent));transform:translateY(-5px) rotate(360deg);color:#fff;}
-
-/* About */
-.about-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:center;}
-@media(max-width:900px){.about-wrap{grid-template-columns:1fr;}}
-.about-img{position:relative;}
-.about-img .frame{width:100%;max-width:320px;aspect-ratio:4/5;border-radius:20px;background:linear-gradient(135deg,var(--primary),var(--pink));padding:5px;margin:0 auto;transition:.5s;box-shadow:0 25px 70px rgba(236,72,153,.16);}
-.about-img .frame:hover{transform:rotate(-3deg) scale(1.03);}
-.about-img .frame img{width:100%;height:100%;border-radius:18px;object-fit:cover;object-position:center 18%;background:var(--bg2);display:block;}
-.about-text h3{font-family:'Space Grotesk';font-size:clamp(1.3rem,3vw,1.8rem);margin-bottom:1rem;}
-.about-text h3 span{color:var(--accent);}
-.about-text p{color:var(--muted);margin-bottom:1.2rem;}
-.about-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem 1.4rem;margin:1.5rem 0;}
-.about-info div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:.5rem;font-size:.9rem;min-width:0;overflow-wrap:anywhere;}
-.about-info b{color:var(--accent);}
-
-/* Skills - 3D Tilt */
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.2rem;perspective:1000px;}
-.skill{
-  background:var(--card);border:1px solid var(--border);border-radius:16px;
-  padding:1.5rem 1rem;text-align:center;transition:transform .1s ease-out,box-shadow .4s,border-color .4s;
-  cursor:pointer;position:relative;overflow:hidden;
-  transform-style:preserve-3d;
-}
-.skill::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--primary),var(--accent));opacity:0;transition:.4s;z-index:0;}
-.skill:hover::before{opacity:.15;}
-.skill:hover{border-color:var(--accent);box-shadow:0 25px 50px var(--shadow);}
-.skill i{font-size:2.5rem;margin-bottom:.6rem;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:1;transform:translateZ(40px);}
-.skill h4{position:relative;z-index:1;font-size:.95rem;transform:translateZ(30px);}
-.skill p{font-size:.8rem;color:var(--muted);position:relative;z-index:1;transform:translateZ(20px);}
-.skills-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;align-items:stretch;}
-.skill-group{
-  background:var(--card);border:1px solid var(--border);border-radius:14px;
-  padding:1.4rem;transition:.35s;backdrop-filter:blur(10px);
-}
-.skill-group:hover{border-color:var(--accent);transform:translateY(-5px);box-shadow:0 15px 40px var(--shadow);}
-.skill-group h3{font-family:'Space Grotesk';font-size:1.1rem;margin-bottom:.8rem;color:var(--accent);display:flex;align-items:center;gap:.5rem;}
-.skill-group h3 i{font-size:1rem;color:var(--pink);}
-.skill-group ul{list-style:none;color:var(--text);}
-.skill-group li{margin:.45rem 0;color:var(--muted);line-height:1.45;}
-.skill-group li i{width:1.2rem;margin-right:.45rem;color:var(--accent);text-align:center;}
-@media(max-width:1024px){.skills-categories{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:600px){.skills-categories{grid-template-columns:1fr;}.skill-group{padding:1.2rem;}}
-
-/* Experience Timeline */
-.timeline{position:relative;max-width:900px;margin:0 auto;padding:1rem 0;}
-.timeline::before{
-  content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;
-  background:linear-gradient(var(--primary),var(--accent),var(--pink));
-  transform:translateX(-50%);border-radius:5px;
-}
-.tl-item{position:relative;width:50%;padding:1rem 2.5rem;}
-.tl-item:nth-child(odd){left:0;text-align:right;}
-.tl-item:nth-child(even){left:50%;}
-.tl-item::before{
-  content:"";position:absolute;width:18px;height:18px;border-radius:50%;
-  background:linear-gradient(135deg,var(--primary),var(--accent));
-  top:1.8rem;border:4px solid var(--bg);box-shadow:0 0 0 3px var(--accent);
-  z-index:1;
-}
-.tl-item:nth-child(odd)::before{right:-9px;}
-.tl-item:nth-child(even)::before{left:-9px;}
-.tl-card{
-  background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem;
-  transition:.4s;backdrop-filter:blur(10px);
-}
-.tl-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 15px 40px var(--shadow);}
-.tl-date{display:inline-block;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;padding:.25rem .8rem;border-radius:50px;font-size:.75rem;font-weight:600;margin-bottom:.6rem;}
-.tl-card h4{font-family:'Space Grotesk';font-size:1.15rem;margin-bottom:.3rem;}
-.tl-card h5{color:var(--accent);font-size:.9rem;font-weight:500;margin-bottom:.6rem;}
-.tl-card p{color:var(--muted);font-size:.88rem;}
-@media(max-width:768px){
-  .timeline::before{left:20px;}
-  .tl-item{width:100%;left:0!important;text-align:left!important;padding:1rem 1rem 1rem 3rem;}
-  .tl-item::before{left:11px!important;right:auto!important;}
-}
-
-/* Projects - 3D Tilt */
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.8rem;perspective:1500px;}
-.project{
-  background:var(--card);border:1px solid var(--border);border-radius:18px;
-  overflow:hidden;transition:transform .1s ease-out,box-shadow .4s,border-color .4s;
-  cursor:pointer;transform-style:preserve-3d;
-}
-.project:hover{border-color:var(--accent);box-shadow:0 30px 60px var(--shadow);}
-.project-img{height:200px;background:linear-gradient(135deg,var(--primary),var(--pink));display:flex;align-items:center;justify-content:center;font-size:3rem;color:#fff;position:relative;overflow:hidden;}
-.project:nth-child(2) .project-img{background:linear-gradient(135deg,var(--accent),var(--primary));}
-.project:nth-child(3) .project-img{background:linear-gradient(135deg,var(--pink),var(--accent));}
-.project:nth-child(4) .project-img{background:linear-gradient(135deg,#f59e0b,var(--pink));}
-.project-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
-.project-img i{transform:translateZ(50px);transition:.4s;}
-.project:hover .project-img img{transform:scale(1.08);}
-.project:hover .project-img i{transform:translateZ(80px) scale(1.1);}
-.project-body{padding:1.5rem;transform:translateZ(20px);}
-.project-body h3{font-family:'Space Grotesk';margin-bottom:.5rem;}
-.project-body h4{color:var(--accent);font-size:.95rem;font-weight:600;margin-bottom:.6rem;}
-.project-body p{color:var(--muted);font-size:.9rem;margin-bottom:1rem;}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;}
-.tag{background:rgba(99,102,241,.15);color:var(--accent);padding:.3rem .7rem;border-radius:50px;font-size:.75rem;border:1px solid rgba(34,211,238,.2);}
-.project-links{display:flex;gap:1rem;}
-.project-links a{color:var(--accent);text-decoration:none;font-size:.85rem;font-weight:600;transition:.3s;}
-.project-links a:hover{color:var(--pink);}
-
-/* Contact */
-.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
-@media(max-width:900px){.contact-wrap{grid-template-columns:1fr;}}
-.contact-info{display:flex;flex-direction:column;gap:1.2rem;}
-.info-item{display:flex;gap:1rem;align-items:center;background:var(--card);border:1px solid var(--border);padding:1.2rem;border-radius:14px;transition:.3s;}
-.info-item:hover{border-color:var(--accent);transform:translateX(8px);}
-.info-item i{width:48px;height:48px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;flex-shrink:0;}
-.info-item h4{font-size:.85rem;color:var(--muted);margin-bottom:.2rem;}
-.info-item p{font-size:.95rem;word-break:break-word;}
-.info-item a{color:var(--text);text-decoration:none;word-break:break-word;transition:.3s;}
-.info-item a:hover{color:var(--accent);}
-
-form{background:var(--card);border:1px solid var(--border);padding:2rem;border-radius:18px;display:flex;flex-direction:column;gap:1rem;}
-form input,form textarea{background:var(--bg2);border:1px solid var(--border);padding:.85rem 1rem;border-radius:10px;color:var(--text);font-family:inherit;outline:none;transition:.3s;width:100%;}
-form input:focus,form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,.15);}
-form textarea{resize:vertical;min-height:130px;}
-form button{align-self:flex-start;}
-form button:disabled{opacity:.65;cursor:not-allowed;transform:none!important;}
-.form-status{display:none;padding:.85rem 1rem;border-radius:10px;font-size:.9rem;font-weight:500;}
-.form-status.show{display:block;}
-.form-status.success{background:rgba(22,163,74,.18);border:1px solid rgba(74,222,128,.45);color:#86efac;}
-.form-status.error{background:rgba(220,38,38,.18);border:1px solid rgba(248,113,113,.45);color:#fca5a5;}
-
-/* Scroll top button */
-.top-btn{
-  position:fixed;bottom:25px;right:25px;width:48px;height:48px;border-radius:50%;
-  background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;
-  border:none;cursor:pointer;font-size:1.1rem;z-index:999;opacity:0;transform:translateY(20px);
-  transition:.4s;box-shadow:0 8px 25px rgba(99,102,241,.4);
-}
-.top-btn.show{opacity:1;transform:translateY(0);}
-.top-btn:hover{transform:translateY(-5px);}
-
-/* Footer */
-footer{padding:2rem 8%;text-align:center;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem;}
-footer span{color:var(--accent);}
-
-/* Scroll reveal */
-.reveal{opacity:0;transform:translateY(50px);transition:all 1s ease;}
-.reveal.show{opacity:1;transform:translateY(0);}
-
-/* Scroll bar */
-::-webkit-scrollbar{width:8px;}
-::-webkit-scrollbar-track{background:var(--bg);}
-::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--accent));border-radius:10px;}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prashant Kumar — Backend Developer</title>
+<meta name="description" content="Prashant Kumar, backend developer. Explore my work with Laravel, FastAPI, web applications and AI search.">
+<script>
+  try {
+    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+  } catch {}
+</script>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css?v=00c7f4f07b">
+<script src="portfolio.js?v=9f51653465" defer></script>
+<script src="stack.js" defer></script>
 </head>
-<body>
+<body id="home">
+<svg style="display:none" aria-hidden="true"><symbol id="ic-arrow-down"
+  class="lucide lucide-arrow-down"
+  xmlns="http://www.w3.org/2000/svg"
 
-<canvas id="particles"></canvas>
-<div class="bg-blur"></div>
-<div class="cursor" id="cursor"></div>
 
-<!-- NAV -->
-<nav>
-  <div class="logo">&lt;PRASHANT/&gt;</div>
-  <div class="nav-right">
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme"></button>
-    <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v14" />
+  <path d="m19 12-7 7-7-7" />
+</symbol>
+
+<symbol id="ic-arrow-up-right"
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+
+
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</symbol>
+
+<symbol id="ic-arrow-up"
+  class="lucide lucide-arrow-up"
+  xmlns="http://www.w3.org/2000/svg"
+
+
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</symbol>
+
+<symbol id="ic-chevron-down"
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+
+
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</symbol>
+
+<symbol id="ic-download"
+  class="lucide lucide-download"
+  xmlns="http://www.w3.org/2000/svg"
+
+
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</symbol>
+
+<symbol id="ic-fastapi" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></symbol>
+<symbol id="ic-github" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="ic-gitlab" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></symbol>
+<symbol id="ic-laravel" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.008-.042-.014-.062-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034H.53L5.043.05a.375.375 0 01.375 0L9.93 2.647h.002c.015.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.375.375 0 01.375 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003H5.04c-.014-.01-.025-.021-.04-.031-.011-.01-.024-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.002c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.087 14.63 6.18v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z"/></symbol>
+<symbol id="ic-linkedin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 0h20q2 0 2 2v20q0 2-2 2H2q-2 0-2-2V2Q0 0 2 0M3.5 9h3.4v11.5H3.5ZM5.2 3a2 2 0 1 0 .01 0M10 9v11.5h3.4v-6q0-2.7 2.2-2.7t2 2.7v6H21V14q0-5.3-4-5.3-2.5 0-3.7 2V9Z"/></symbol>
+
+<symbol id="ic-mail"
+  class="lucide lucide-mail"
+  xmlns="http://www.w3.org/2000/svg"
+
+
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</symbol>
+
+<symbol id="ic-map-pin"
+  class="lucide lucide-map-pin"
+  xmlns="http://www.w3.org/2000/svg"
+
+
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</symbol>
+
+<symbol id="ic-menu"
+  class="lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+
+
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</symbol>
+
+<symbol id="ic-moon"
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+
+
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</symbol>
+
+<symbol id="ic-mysql" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z"/></symbol>
+<symbol id="ic-phone"
+  class="lucide lucide-phone"
+  xmlns="http://www.w3.org/2000/svg"
+
+
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+</symbol>
+
+<symbol id="ic-ai" viewBox="0 0 32 32">
+  <path fill-rule="evenodd" d="M1 27 9 6h4l8 21h-4.4l-1.7-4.8H7L5.3 27ZM8.3 18.6h5.3L11 11Z"/>
+  <path d="M23 12h4v15h-4ZM25 0c.9 4 2 5.1 6 6-4 .9-5.1 2-6 6-.9-4-2-5.1-6-6 4-.9 5.1-2 6-6Z"/>
+</symbol>
+<symbol id="ic-php" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.01 10.207h-.944l-.515 2.648h.838c.556 0 .97-.105 1.242-.314.272-.21.455-.559.55-1.049.092-.47.05-.802-.124-.995-.175-.193-.523-.29-1.047-.29zM12 5.688C5.373 5.688 0 8.514 0 12s5.373 6.313 12 6.313S24 15.486 24 12c0-3.486-5.373-6.312-12-6.312zm-3.26 7.451c-.261.25-.575.438-.917.551-.336.108-.765.164-1.285.164H5.357l-.327 1.681H3.652l1.23-6.326h2.65c.797 0 1.378.209 1.744.628.366.418.476 1.002.33 1.752a2.836 2.836 0 0 1-.305.847c-.143.255-.33.49-.561.703zm4.024.715l.543-2.799c.063-.318.039-.536-.068-.651-.107-.116-.336-.174-.687-.174H11.46l-.704 3.625H9.388l1.23-6.327h1.367l-.327 1.682h1.218c.767 0 1.295.134 1.586.401s.378.7.263 1.299l-.572 2.944h-1.389zm7.597-2.265a2.782 2.782 0 0 1-.305.847c-.143.255-.33.49-.561.703a2.44 2.44 0 0 1-.917.551c-.336.108-.765.164-1.286.164h-1.18l-.327 1.682h-1.378l1.23-6.326h2.649c.797 0 1.378.209 1.744.628.366.417.477 1.001.331 1.751zM17.766 10.207h-.943l-.516 2.648h.838c.557 0 .971-.105 1.242-.314.272-.21.455-.559.551-1.049.092-.47.049-.802-.125-.995s-.524-.29-1.047-.29z"/></symbol>
+<symbol id="ic-postgresql" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></symbol>
+<symbol id="ic-python" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></symbol>
+<symbol id="ic-sun"
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+
+
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</symbol>
+
+<symbol id="ic-x"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+
+
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol>
+
+<symbol id="ic-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+</symbol>
+<symbol id="ic-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m16 18 6-6-6-6" />
+  <path d="m8 6-6 6 6 6" />
+</symbol>
+<symbol id="ic-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M17 20v2" />
+  <path d="M17 2v2" />
+  <path d="M2 12h2" />
+  <path d="M2 17h2" />
+  <path d="M2 7h2" />
+  <path d="M20 12h2" />
+  <path d="M20 17h2" />
+  <path d="M20 7h2" />
+  <path d="M7 20v2" />
+  <path d="M7 2v2" />
+  <rect x="4" y="4" width="16" height="16" rx="2" />
+  <rect x="8" y="8" width="8" height="8" rx="1" />
+</symbol>
+<symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</symbol>
+<symbol id="ic-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" />
+</symbol>
+<symbol id="ic-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" />
+</symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+</symbol>
+<symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" />
+</symbol>
+</svg>
+<header>
+<nav class="wrap">
+  <a class="logo" href="#home" aria-label="Prashant Kumar home">PK<span>.</span></a>
+  <div id="links">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#engineering">Approach</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+  </div>
+  <div class="actions">
+    <button id="theme" aria-label="Switch to light theme"><i aria-hidden="true"><svg><use href="#ic-sun"/></svg></i><i aria-hidden="true"><svg><use href="#ic-moon"/></svg></i></button>
+    <a class="btn" href="#contact">Let’s talk <i aria-hidden="true"><svg><use href="#ic-arrow-up-right"/></svg></i></a>
+    <button id="menu" aria-label="Navigation menu" aria-controls="links" aria-expanded="false"><i aria-hidden="true"><svg><use href="#ic-menu"/></svg></i><i aria-hidden="true"><svg><use href="#ic-x"/></svg></i></button>
   </div>
 </nav>
-
-<!-- HERO -->
-<section id="home">
-  <div class="hero-text">
-    <h4>HELLO THERE, I'M</h4>
-    <h1>Prashant <span>Kumar</span></h1>
-    <div class="typed" id="typed"></div>
-    <p>Backend Developer with 3+ years of hands-on experience in PHP, Laravel, Python, FastAPI, WordPress, Node.js, REST APIs, queues, caching, server management, and AI/RAG integrations.</p>
-    <div class="btn-group">
-      <a href="mailto:prashantkumarr9837@gmail.com?subject=Project%20Inquiry%20from%20Portfolio" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Hire Me</a>
-      <a href="public/Prashant's_Resume.pdf" download class="btn btn-outline"><i class="fas fa-download"></i> Download CV</a>
-    </div>
+</header>
+<main>
+<div class="hero-backdrop">
+<div class="hero wrap">
+  <div class="intro">
+    <div class="status">Available for work</div>
+    <h1>Prashant<br><em>Kumar.</em></h1>
+    <h3>Backend Developer</h3>
+    <p>I build APIs, web applications, and AI-powered tools with PHP, Laravel, and Python.</p>
+    <div class="actions"><a class="btn primary" href="#projects">View projects <i aria-hidden="true"><svg><use href="#ic-arrow-down"/></svg></i></a><a href="public/Prashant's_Resume.pdf" download class="btn">Download CV <i aria-hidden="true"><svg><use href="#ic-download"/></svg></i></a></div>
     <div class="socials">
-      <a href="mailto:prashantkumarr9837@gmail.com?subject=Project%20Inquiry%20from%20Portfolio" aria-label="Email"><i class="fas fa-envelope"></i></a>
-      <a href="https://github.com/Prashant-kumar070" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-      <a href="https://www.linkedin.com/in/prashant-kumar-740568224/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-      <a href="https://gitlab.com/prashant_kumar0" target="_blank" rel="noopener noreferrer" aria-label="GitLab"><i class="fab fa-gitlab"></i></a>
+      <a href="mailto:prashantkumarr9837@gmail.com?subject=Project%20Inquiry%20from%20Portfolio" aria-label="Email"><i aria-hidden="true"><svg><use href="#ic-mail"/></svg></i></a>
+      <a href="https://github.com/Prashant-kumar070" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i aria-hidden="true"><svg><use href="#ic-github"/></svg></i></a>
+      <a href="https://www.linkedin.com/in/prashant-kumar-740568224/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i aria-hidden="true"><svg><use href="#ic-linkedin"/></svg></i></a>
+      <a href="https://gitlab.com/prashant_kumar0" target="_blank" rel="noopener noreferrer" aria-label="GitLab"><i aria-hidden="true"><svg><use href="#ic-gitlab"/></svg></i></a>
     </div>
+
   </div>
-  <div class="hero-img">
-    <div class="avatar">
-      <img src="public/images/profile.png" alt="Prashant Kumar"/>
-    </div>
+  <div class="art" role="group" aria-label="Explore my backend stack">
+    <svg class="circuit" viewBox="0 0 600 600" aria-hidden="true">
+      <defs>
+        <linearGradient id="metal" x2="1" y2=".8">
+          <stop stop-color="#675696"/><stop offset=".43" stop-color="#392f60"/>
+          <stop offset="1" stop-color="#151229"/>
+        </linearGradient>
+        <linearGradient id="edge">
+          <stop stop-color="#453879"/><stop offset=".04" stop-color="#8573c5"/>
+          <stop offset=".1" stop-color="#4a3f81"/><stop offset=".45" stop-color="#211b46"/>
+          <stop offset=".495" stop-color="#685499"/><stop offset=".54" stop-color="#372b62"/>
+          <stop offset=".94" stop-color="#20193d"/><stop offset="1" stop-color="#635397"/>
+        </linearGradient>
+        <linearGradient id="shine">
+          <stop stop-color="#9581eb"/><stop offset=".32" stop-color="#f4ecff"/>
+          <stop offset=".55" stop-color="#a188ff"/><stop offset=".88" stop-color="#7862d3"/>
+          <stop offset="1" stop-color="#dacdff"/>
+        </linearGradient>
+        <radialGradient id="energy">
+          <stop stop-color="#f9efff"/><stop offset=".35" stop-color="#c5aeff"/>
+          <stop offset=".7" stop-color="#9865ff"/><stop offset="1" stop-color="#5134be" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="blur" x="-60%" y="-80%" width="220%" height="260%">
+          <feGaussianBlur stdDeviation="12"/>
+        </filter>
+        <path id="lid" d="M-132 -8 L-15 -73 Q0 -81 15 -73 L132 -8 Q146 0 132 8 L15 73 Q0 81 -15 73 L-132 8 Q-146 0 -132 -8Z"/>
+        <g id="server">
+          <path d="M-139 0V26 Q-139 31 -132 34 L-15 99 Q0 107 15 99 L132 34 Q139 30 139 26 V0Z" fill="url(#edge)" stroke="#9e89f1"/>
+          <use href="#lid" y="21" fill="none" stroke="#ba9bff" opacity=".48"/>
+          <use href="#lid" fill="url(#metal)" stroke="url(#shine)" stroke-width="2"/>
+          <use href="#lid" transform="scale(.91)" fill="none" stroke="#bdaaff" opacity=".45"/>
+          <g transform="translate(-115 31) skewY(29)" fill="#e7ddff">
+            <circle r="2.8"/><circle cx="11" r="2.8"/><circle cx="22" r="2.8"/>
+          </g>
+          <g transform="translate(82 50) skewY(-29)" stroke="#100d29" stroke-width="3" stroke-linecap="round">
+            <path d="M0 -4v8m6 -8v8m6 -8v8m6 -8v8m6 -8v8m6 -8v8m6 -8v8"/>
+          </g>
+        </g>
+        <g id="core">
+          <use href="#lid" transform="scale(.94)" fill="url(#energy)" filter="url(#blur)"/>
+          <use href="#lid" transform="scale(.78)" fill="#9267ff" stroke="#d6bbff" stroke-width="2"/>
+          <use href="#lid" transform="translate(0 -7) scale(.78)" fill="#d6bcff" stroke="#fff" stroke-width="2"/>
+          <use href="#lid" transform="scale(1.16)" fill="url(#energy)" opacity=".84"/>
+        </g>
+        <g id="traces" fill="none" stroke="currentColor">
+          <path d="M0 154 92 102 158 138 227 100M0 173 90 122 150 156 232 111M66 205 152 254H203M113 202l67 38h62M18 348l108 61 92-52M53 386l54 30v26M149 505l79 45 60-34M175 493l53 30 60-34"/>
+          <g fill="currentColor">
+            <circle cx="227" cy="100" r="3"/><circle cx="113" cy="202" r="3"/>
+            <circle cx="53" cy="386" r="3"/><circle cx="228" cy="550" r="3"/>
+          </g>
+        </g>
+      </defs>
+      <g opacity=".28" color="var(--accent)">
+        <use href="#traces"/><use href="#traces" transform="translate(600) scale(-1 1)"/>
+      </g>
+      <g id="routes"></g>
+      <g transform="translate(300 0)">
+        <use href="#lid" y="422" fill="#613deb" opacity=".38" filter="url(#blur)"/>
+        <use href="#lid" y="430" fill="none" stroke="var(--accent)" opacity=".4"/>
+        <g class="tier base">
+          <use href="#server" y="374"/>
+          <use href="#core" y="346"/>
+        </g>
+        <g class="tier middle">
+          <use href="#server" y="286"/>
+          <use href="#core" y="258"/>
+        </g>
+        <g class="tier top">
+          <use href="#server" y="198"/>
+          <g transform="translate(0 198)">
+            <use href="#lid" transform="scale(.77)" fill="#a891ff" opacity=".13"/>
+            <g id="code-mark" transform="skewX(-14) scale(1 .73)" fill="none" stroke="#f6efff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M-29 -20 -51 0 -29 20 M29 -20 51 0 29 20 M8 -32 -8 32"/>
+            </g>
+            <use id="tech-mark" x="-40" y="-40" width="80" height="80" transform="scale(1 .74)" fill="#f6efff"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <output class="tech-name"></output>
   </div>
+</div>
+</div>
+<div class="wrap">
+<div class="stack" role="group" aria-label="Tech stack"><span><i aria-hidden="true"><svg><use href="#ic-php"/></svg></i>PHP</span><span><i aria-hidden="true"><svg><use href="#ic-laravel"/></svg></i>Laravel</span><span><i aria-hidden="true"><svg><use href="#ic-python"/></svg></i>Python</span><span><i aria-hidden="true"><svg><use href="#ic-fastapi"/></svg></i>FastAPI</span><span><i aria-hidden="true"><svg><use href="#ic-mysql"/></svg></i>MySQL</span><span><i aria-hidden="true"><svg><use href="#ic-postgresql"/></svg></i>PostgreSQL</span></div>
+<section id="about" class="block"><h2><small>/01</small>About <em>me</em></h2>
+<div class="bio">
+<a class="journey" href="#experience" aria-label="View my experience and education">
+  <span class="journey-heading">Career path <i aria-hidden="true"><svg><use href="#ic-arrow-down"/></svg></i></span>
+  <div class="milestones">
+    <svg viewBox="0 0 52 228" width="52" height="228" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 38V190" opacity=".3" stroke-dasharray="4 5"/>
+      <path d="M12 38V56C12 83 38 74 38 101V127C38 154 12 145 12 172V190"/>
+      <circle cx="12" cy="38" r="6" fill="var(--panel)"/>
+      <circle cx="38" cy="114" r="6" fill="var(--panel)"/>
+      <circle cx="12" cy="190" r="13" fill="currentColor" opacity=".18" stroke="none"/>
+      <circle cx="12" cy="190" r="6" fill="currentColor"/>
+    </svg>
+    <span><time>2019</time>B.Tech in Computer Science</span>
+    <span><time>2022</time>Knocial India</span>
+    <span><time>2023 – Present</time>Webnyxa Technologies</span>
+  </div>
+</a>
+<div><h3>3+ years in backend development</h3>
+<p>I work on the systems behind websites and mobile apps, from authentication and subscriptions to third-party integrations. I use queues and caching to keep requests fast and manage deployments on Apache and Nginx.</p>
+<p>My recent work includes document search and chat. I use embeddings and pgvector to find relevant passages, then connect them to language models so readers can trace answers back to their sources.</p>
+<a href="public/Prashant's_Resume.pdf" download class="btn">Download CV <i aria-hidden="true"><svg><use href="#ic-download"/></svg></i></a></div></div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <h2 class="section-title reveal">About <span>Me</span></h2>
-  <p class="section-sub reveal">Get to know more about who I am</p>
-  <div class="about-wrap">
-    <div class="about-img reveal">
-      <div class="frame">
-        <img src="public/images/profile.png" alt="Prashant Kumar"/>
+<section id="engineering" class="block" aria-labelledby="engineering-title">
+  <h2 id="engineering-title"><small>/02</small>AI-augmented <em>engineering</em></h2>
+  <div class="approach">
+    <div class="approach-intro">
+      <h3>Reliable backends for live products</h3>
+      <p>I use AI to explore designs, debug issues and document my work. I make the architecture decisions and review every change before it reaches production.</p>
+      <h4>AI models &amp; tools</h4>
+      <ul>
+        <li>ChatGPT</li><li>Codex</li><li>Cursor</li><li>Claude</li>
+        <li>GitHub Copilot</li><li>OpenAI image generation</li><li>Antigravity</li>
+      </ul>
+    </div>
+    <div class="expertise">
+      <div>
+        <i aria-hidden="true"><svg><use href="#ic-layers"/></svg></i>
+        <h3>Enterprise backend development</h3>
+        <p>Designs scalable backend architectures that support real-world business operations — not just APIs — across healthcare, manufacturing, eCommerce, and SaaS.</p>
+      </div>
+      <div>
+        <i aria-hidden="true"><svg><use href="#ic-refresh-cw"/></svg></i>
+        <h3>Enterprise integrations</h3>
+        <p>Connects complex platforms including Salesforce, QuickBooks Online, Stripe, RevenueCat, OpenAI, and MuleSoft while keeping data consistent across systems.</p>
+      </div>
+      <div>
+        <i aria-hidden="true"><svg><use href="#ic-users"/></svg></i>
+        <h3>SaaS &amp; multi-tenant systems</h3>
+        <p>Built automated tenant provisioning for Docturnal — dedicated databases, branded workspaces, subdomains, admin accounts, and isolated clinic environments.</p>
+      </div>
+      <div>
+        <i aria-hidden="true"><svg><use href="#ic-cpu"/></svg></i>
+        <h3>AI-powered product features</h3>
+        <p>Integrated OpenAI image generation into <a href="project.html?project=copyartwork">CopyArtwork</a> and healthcare assistance into Docturnal, while using Cursor, Claude, and Copilot to accelerate delivery.</p>
       </div>
     </div>
-    <div class="about-text reveal">
-      <h3>A <span>Backend Developer</span> from Ghaziabad, India</h3>
-      <p>I'm a Backend Developer with 3+ years of hands-on experience in PHP, Laravel, Python, FastAPI and WordPress. I specialize in building robust APIs and web applications, managing servers, integrating third-party services, and improving backend performance with queues and caching.</p>
-      <p>My goal is to deliver high-performance solutions that are functional, intuitive, and user-friendly. I also work with RAG pipelines, document chunking, embeddings, semantic/vector search, pgvector, prompt engineering, and LLM APIs including OpenAI, Gemini, and Groq.</p>
-      <div class="about-info">
-        <div><b>Name:</b> Prashant Kumar</div>
-        <div><b>Email:</b> prashantkumarr9837@gmail.com</div>
-        <div><b>Role:</b> Backend Developer</div>
-        <div><b>From:</b> Ghaziabad, Uttar Pradesh</div>
-        <div><b>Exp:</b> 3+ Years</div>
-        <div><b>Status:</b> Available</div>
-      </div>
-      <a href="public/Prashant's_Resume.pdf" download class="btn btn-primary"><i class="fas fa-download"></i> Resume</a>
-    </div>
   </div>
-  <div class="skills-grid" style="margin-top:3rem;">
-    <div class="skill tilt reveal"><i class="fas fa-code"></i><h4>Web Development</h4><p>High-quality development of sites at the professional level.</p></div>
-    <div class="skill tilt reveal"><i class="fas fa-globe"></i><h4>Web Design</h4><p>Responsive UI integration using HTML, CSS, JavaScript, and frontend team workflows.</p></div>
-    <div class="skill tilt reveal"><i class="fas fa-mobile-screen-button"></i><h4>Mobile Apps Backend</h4><p>Backend architecture for Android and iOS apps with subscriptions, authentication, and real-time data.</p></div>
-    <div class="skill tilt reveal"><i class="fas fa-wand-magic-sparkles"></i><h4>AI-Powered Tools</h4><p>Chatbots, image generators, prompt-based tools, and AI based apps.</p></div>
-    <div class="skill tilt reveal"><i class="fas fa-server"></i><h4>Server Management</h4><p>Deploying and managing Apache and Nginx apps with focus on performance, security, and uptime.</p></div>
-    <div class="skill tilt reveal"><i class="fas fa-gauge-high"></i><h4>Performance Optimization</h4><p>Queue workers, cache layers, and database-aware improvements for faster backend workflows.</p></div>
+  <div class="workflow">
+    <h3>My daily <em>workflow</em></h3>
+    <ol>
+      <li><i aria-hidden="true"><svg><use href="#ic-clipboard"/></svg></i><h4>Plan</h4><p>I turn business requirements into API contracts and database schemas.</p></li>
+      <li><i aria-hidden="true"><svg><use href="#ic-code"/></svg></i><h4>Build</h4><p>I use Cursor, Claude and Copilot to write and refactor Laravel, Core PHP and WordPress code.</p></li>
+      <li><i aria-hidden="true"><svg><use href="#ic-shield"/></svg></i><h4>Review</h4><p>I check integrations, authentication and database migrations before release.</p></li>
+      <li><i aria-hidden="true"><svg><use href="#ic-server"/></svg></i><h4>Deploy</h4><p>I manage AWS deployments, queues and cron jobs, and investigate production issues.</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <h2 class="section-title reveal">My <span>Skills</span></h2>
-  <p class="section-sub reveal">Technologies I work with</p>
-  <div class="skills-categories">
-    <div class="skill-group reveal">
-      <h3><i class="fas fa-code"></i> Languages</h3>
+<section id="skills" class="block"><h2><small>/03</small>Technical <em>skills</em></h2>
+<div class="skills-categories">
+    <div class="skill-group">
+      <h3> Languages & frameworks</h3>
       <ul>
-        <li><i class="fab fa-php"></i> PHP</li>
-        <li><i class="fab fa-laravel"></i> Laravel</li>
-        <li><i class="fab fa-js"></i> JavaScript</li>
-        <li><i class="fab fa-node-js"></i> Node.js</li>
-        <li><i class="fab fa-python"></i> Python</li>
-        <li><i class="fas fa-bolt"></i> FastAPI</li>
-        <li><i class="fab fa-html5"></i> HTML, CSS</li>
-        <li><i class="fas fa-database"></i> MySQL, PostgreSQL, MongoDB</li>
+        <li> PHP</li>
+        <li> Laravel</li>
+        <li> WordPress</li>
+        <li> Shopify</li>
+        <li> JavaScript</li>
+        <li> MySQL</li>
+        <li> Python</li>
+        <li> FastAPI</li>
+        <li> HTML, CSS</li>
+        <li> PostgreSQL, MongoDB</li>
       </ul>
     </div>
-    <div class="skill-group reveal">
-      <h3><i class="fas fa-screwdriver-wrench"></i> Tools</h3>
+    <div class="skill-group">
+      <h3> Tools</h3>
       <ul>
-        <li><i class="fas fa-code-branch"></i> VS Code</li>
-        <li><i class="fab fa-git-alt"></i> Git</li>
-        <li><i class="fab fa-aws"></i> AWS</li>
-        <li><i class="fab fa-github"></i> Bitbucket, GitHub, GitLab</li>
-        <li><i class="fas fa-bolt"></i> Supabase</li>
-        <li><i class="fab fa-trello"></i> Trello</li>
-        <li><i class="fab fa-docker"></i> Docker</li>
+        <li> VS Code</li>
+        <li> Git</li>
+        <li> AWS</li>
+        <li> Bitbucket, GitHub, GitLab</li>
+        <li> Supabase</li>
+        <li> Trello</li>
+        <li> Docker</li>
       </ul>
     </div>
-    <div class="skill-group reveal">
-      <h3><i class="fas fa-layer-group"></i> Core Competencies</h3>
+    <div class="skill-group">
+      <h3> Core Competencies</h3>
       <ul>
-        <li><i class="fas fa-plug"></i> API Development</li>
-        <li><i class="fas fa-credit-card"></i> Payment Gateways</li>
-        <li><i class="fas fa-link"></i> Third Party APIs Integration</li>
-        <li><i class="fas fa-server"></i> Servers</li>
-        <li><i class="fas fa-list-check"></i> Queues</li>
-        <li><i class="fas fa-box-archive"></i> Caching</li>
-        <li><i class="fas fa-gauge-high"></i> Performance Optimization</li>
+        <li> API Development</li>
+        <li> Payment Gateways</li>
+        <li> Third Party APIs Integration</li>
+        <li> Servers</li>
+        <li> Queues</li>
+        <li> Caching</li>
+        <li> Performance Optimization</li>
       </ul>
     </div>
-    <div class="skill-group reveal">
-      <h3><i class="fas fa-brain"></i> AI / RAG</h3>
+    <div class="skill-group">
+      <h3> AI / RAG</h3>
       <ul>
-        <li><i class="fas fa-diagram-project"></i> RAG</li>
-        <li><i class="fas fa-cubes"></i> Embeddings</li>
-        <li><i class="fas fa-plug"></i> Embedding APIs — OpenAI, Gemini</li>
-        <li><i class="fas fa-magnifying-glass"></i> Semantic / Vector Search</li>
-        <li><i class="fas fa-database"></i> pgvector</li>
-        <li><i class="fas fa-robot"></i> LLM APIs — OpenAI, Gemini, Groq</li>
-        <li><i class="fas fa-keyboard"></i> Prompt Engineering</li>
-        <li><i class="fas fa-file-lines"></i> Document Chunking</li>
-      </ul>
-    </div>
-    <div class="skill-group reveal">
-      <h3><i class="fas fa-robot"></i> AI Tools</h3>
-      <ul>
-        <li><i class="fas fa-terminal"></i> Cursor</li>
-        <li><i class="fas fa-code"></i> Codex</li>
-        <li><i class="fas fa-brain"></i> Claude</li>
-        <li><i class="fas fa-comments"></i> ChatGPT</li>
-        <li><i class="fas fa-rocket"></i> Antigravity</li>
-        <li><i class="fas fa-wand-magic-sparkles"></i> AI Image Generators</li>
-        <li><i class="fas fa-keyboard"></i> Prompt-Based Tools</li>
+        <li> RAG</li>
+        <li> Embeddings</li>
+        <li> Embedding APIs — OpenAI, Gemini</li>
+        <li> Semantic / Vector Search</li>
+        <li> pgvector</li>
+        <li> LLM APIs — OpenAI, Gemini, Groq</li>
+        <li> Prompt Engineering</li>
+        <li> Document Chunking</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE TIMELINE -->
-<section id="experience">
-  <h2 class="section-title reveal">My <span>Journey</span></h2>
-  <p class="section-sub reveal">Education & Work Experience</p>
-  <div class="timeline">
-    <div class="tl-item reveal">
+<section id="experience" class="block"><h2><small>/04</small>Experience <em>& education</em></h2>
+<div class="timeline">
+    <div class="tl-item">
       <div class="tl-card">
         <span class="tl-date">Sep 2023 - Present</span>
         <h4>PHP / Laravel Developer</h4>
@@ -443,7 +537,7 @@ footer span{color:var(--accent);}
         <p>Built and deployed interactive web applications using Laravel. Integrated third-party APIs, optimized performance with queues and caching, and collaborated with frontend teams for smooth UI/UX integration.</p>
       </div>
     </div>
-    <div class="tl-item reveal">
+    <div class="tl-item">
       <div class="tl-card">
         <span class="tl-date">Oct 2022 - Aug 2023</span>
         <h4>Associate Software Engineer</h4>
@@ -451,7 +545,7 @@ footer span{color:var(--accent);}
         <p>Completed in-depth Laravel and backend development training, then joined full-time. Worked on internal tools and contributed to multiple company projects.</p>
       </div>
     </div>
-    <div class="tl-item reveal">
+    <div class="tl-item">
       <div class="tl-card">
         <span class="tl-date">2019 - 2023</span>
         <h4>Bachelor of Technology (Computer Science)</h4>
@@ -459,72 +553,89 @@ footer span{color:var(--accent);}
         <p>Completed B.Tech in Computer Science with hands-on experience in academic projects and coursework.</p>
       </div>
     </div>
-    <div class="tl-item reveal">
-      <div class="tl-card">
-        <span class="tl-date">2017 - 2019</span>
-        <h4>Intermediate</h4>
-        <h5>Vip Inter College, Pilkhuwa</h5>
-        <p>Completed Intermediate with a strong foundation in Mathematics, Physics, and Chemistry.</p>
-      </div>
-    </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <h2 class="section-title reveal">My <span>Projects</span></h2>
-  <p class="section-sub reveal">Some of my recent works</p>
-  <div class="projects">
-    <div class="project tilt reveal">
-      <div class="project-img"><img src="public/images/sitelive.png" alt="SiteLive.ai AI website builder"></div>
+<section id="projects" class="block"><h2><small>/05</small>Selected <em>projects</em></h2>
+<div class="projects"><div class="project">
+      <div class="project-img"><img loading="lazy" src="public/images/sitelive.png" alt="SiteLive.ai prompt editor with a business description field and website creation button."></div>
       <div class="project-body">
-        <h3>AI Website Builder</h3>
-        <h4>SiteLive.ai</h4>
-        <p>AI-powered website builder that turns natural-language prompts into production-ready business websites. It streamlines generation, deployment, and ongoing content or design updates through a single platform.</p>
-        <div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">PostgreSQL</span><span class="tag">AI</span><span class="tag">AWS</span></div>
-        <div class="project-links"><a href="https://sitelive.ai/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> Visit Site</a></div>
+        <h3>AI website builder</h3>
+        <h4><a href="project.html?project=sitelive">SiteLive.ai <i aria-hidden="true"><svg><use href="#ic-arrow-up-right"/></svg></i></a></h4>
+        <p>Describe a business, preview the generated Next.js site and publish it on AWS. Owners can request changes through chat and restore earlier releases.</p>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">Claude</span><span class="tag">AWS CodeBuild</span><span class="tag">CloudFront</span></div>
       </div>
     </div>
-    <div class="project tilt reveal">
-      <div class="project-img"><img src="public/images/ai-rag.png" alt="AI RAG-Based Document Chat Assistant"></div>
+<div class="project"><div class="project-img"><img loading="lazy" src="public/images/ai-rag.png" alt="AI RAG-Based Document Chat Assistant"></div>
       <div class="project-body">
-        <h3>AI RAG-Based Document Chat Assistant</h3>
-        <h4>Document Intelligence Platform</h4>
+        <h3>Document intelligence</h3>
+        <h4><a href="project.html?project=rag-document-assistant">RAG Document Assistant <i aria-hidden="true"><svg><use href="#ic-arrow-up-right"/></svg></i></a></h4>
         <p>Full-stack document chat system for PDF and DOCX uploads, using custom chunking, pgvector semantic search, source-grounded answers, citations, JWT authentication, background processing, and multi-provider LLM support.</p>
         <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">RAG</span><span class="tag">JWT</span><span class="tag">LLM APIs</span></div>
-        <div class="project-links"><a href="https://github.com/Prashant-kumar070/python-document-processor" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> Visit Site</a></div>
+
       </div>
     </div>
-    <div class="project tilt reveal">
-      <div class="project-img"><img src="public/images/ab-app.jpg" alt="Actively Black e-commerce mobile app"></div>
+<div class="project">
+      <div class="project-img"><img loading="lazy" src="public/images/ab-app.jpg" alt="Actively Black mobile storefront showing featured products."></div>
       <div class="project-body">
-        <h3>E-Commerce Platform</h3>
-        <h4>Actively Black</h4>
-        <p>Mobile-focused e-commerce platform built with Laravel APIs and third-party service integrations. It supports a smooth shopping experience while keeping product, order, and customer workflows connected to a scalable backend.</p>
-        <div class="tags"><span class="tag">Mobile Development</span><span class="tag">Laravel</span><span class="tag">APIs</span></div>
+        <h3>Mobile commerce & fitness rewards</h3>
+        <h4><a href="project.html?project=actively-black">Actively Black <i aria-hidden="true"><svg><use href="#ic-arrow-up-right"/></svg></i></a></h4>
+        <p>I worked on Laravel services alongside the NestJS backend for a shopping app that turns eligible workouts into rewards customers can use at Shopify checkout.</p>
+        <div class="tags"><span class="tag">Laravel</span><span class="tag">NestJS</span><span class="tag">Shopify</span><span class="tag">Rivo</span></div>
       </div>
     </div>
-    <div class="project tilt reveal">
-      <div class="project-img"><img src="public/images/manas.jpg" alt="Manasprint learning platform"></div>
+<div class="project">
+      <div class="project-img"><img loading="lazy" src="public/images/manas.jpg" alt="Manasprint mobile dashboard with Daily Hunt and subject-based learning activities."></div>
       <div class="project-body">
-        <h3>Learning Platform</h3>
-        <h4>Manasprint</h4>
-        <p>Laravel-based learning platform for UPSC aspirants, designed around practice activities and structured preparation. It gives learners a focused digital space to engage with exam-oriented exercises and study workflows.</p>
-        <div class="tags"><span class="tag">Mobile Development</span><span class="tag">Laravel</span><span class="tag">Education</span></div>
-        <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.manasprint&amp;hl=en_IN" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> Visit Site</a></div>
+        <h3>UPSC exam preparation</h3>
+        <h4><a href="project.html?project=manasprint">Manasprint <i aria-hidden="true"><svg><use href="#ic-arrow-up-right"/></svg></i></a></h4>
+        <p>I led backend development for a study app with scheduled revision, mock exams and paid learning plans. The admin portal tracks student progress and subscriptions.</p>
+        <div class="tags"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">Passport</span><span class="tag">RevenueCat</span></div>
       </div>
     </div>
-    <div class="project tilt reveal">
-      <div class="project-img"><img src="public/images/ai-study-buddy.png" alt="AI Study Buddy platform"></div>
+<div class="project"><div class="project-img"><img loading="lazy" src="public/images/ai-study-buddy.png" alt="AI Study Buddy platform"></div>
       <div class="project-body">
         <h3>AI Learning Platform</h3>
-        <h4>AI Study Buddy</h4>
+        <h4><a href="project.html?project=ai-study-buddy">AI Study Buddy <i aria-hidden="true"><svg><use href="#ic-arrow-up-right"/></svg></i></a></h4>
         <p>AI-assisted learning platform for students in classes 1–12, offering interactive subject practice through AI-powered activities. It makes study sessions more engaging and helps learners reinforce concepts at their own pace.</p>
         <div class="tags"><span class="tag">AI Based Apps</span><span class="tag">Learning</span><span class="tag">AI</span></div>
       </div>
     </div>
-    <div class="project tilt reveal">
-      <div class="project-img"><img src="public/images/ai-chat.png" alt="Magic AI image generator"></div>
+<div class="project">
+      <div class="project-img"><img loading="lazy" src="public/images/copyartwork.png" alt="Copyartwork website with artwork services and pricing."></div>
+      <div class="project-body">
+        <h3>Artwork production & billing</h3>
+        <h4><a href="project.html?project=copyartwork">CopyArtwork <i aria-hidden="true"><svg><use href="#ic-arrow-up-right"/></svg></i></a></h4>
+        <p>I built a Laravel mobile backend around an existing PHP ordering system, added AI artwork generation and moved QuickBooks invoice sync out of checkout.</p>
+        <div class="tags"><span class="tag">Core PHP</span><span class="tag">Laravel</span><span class="tag">OpenAI</span><span class="tag">QuickBooks Online</span></div>
+      </div>
+    </div>
+<div class="project"><div class="project-img"><img loading="lazy" src="public/images/healthwealth.png" alt="Health Wealth hospital platform"></div>
+      <div class="project-body">
+        <h3>Hospital Platform</h3>
+        <h4><a href="project.html?project=health-wealth">Health Wealth <i aria-hidden="true"><svg><use href="#ic-arrow-up-right"/></svg></i></a></h4>
+        <p>Laravel-based healthcare platform that helps patients book appointments, explore doctor profiles, and access health services online. It centralizes essential patient-facing information and appointment workflows.</p>
+        <div class="tags"><span class="tag">Web Development</span><span class="tag">Laravel</span><span class="tag">Healthcare</span></div>
+      </div>
+    </div>
+<div class="project"><div class="project-img"><img loading="lazy" src="public/images/chatapp.png" alt="Chat application"></div>
+      <div class="project-body">
+        <h3>Chat Application</h3>
+        <h4><a href="project.html?project=chat-app">Chat App <i aria-hidden="true"><svg><use href="#ic-arrow-up-right"/></svg></i></a></h4>
+        <p>Real-time messaging application built with Laravel and Vue.js, enabling users to exchange instant messages in a responsive interface. It demonstrates a modern full-stack approach to live user communication.</p>
+        <div class="tags"><span class="tag">Web Development</span><span class="tag">Laravel</span><span class="tag">Vue.js</span></div>
+      </div>
+    </div>
+<div class="project">
+      <div class="project-img"><img loading="lazy" src="public/images/wheresmyjob.png" alt="WheresMyJob dashboard with production counts, recent activity and weekly productivity."></div>
+      <div class="project-body">
+        <h3>Production management</h3>
+        <h4><a href="project.html?project=wheresmyjob">WheresMyJob <i aria-hidden="true"><svg><use href="#ic-arrow-up-right"/></svg></i></a></h4>
+        <p>I extended a live Laravel system for print shops with mobile APIs, role-based access and notifications while keeping web and mobile on the same job records.</p>
+        <div class="tags"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">JWT</span><span class="tag">Firebase</span></div>
+      </div>
+    </div>
+<div class="project"><div class="project-img"><img loading="lazy" src="public/images/ai-chat.png" alt="Magic AI image generator"></div>
       <div class="project-body">
         <h3>AI Image Generator</h3>
         <h4>Magic AI</h4>
@@ -532,18 +643,7 @@ footer span{color:var(--accent);}
         <div class="tags"><span class="tag">AI Based Apps</span><span class="tag">Core PHP</span><span class="tag">Prompt Tools</span></div>
       </div>
     </div>
-     <div class="project tilt reveal">
-      <div class="project-img"><img src="public/images/copyartwork.png" alt="Copyartwork service platform"></div>
-      <div class="project-body">
-        <h3>Service-Based Platform</h3>
-        <h4>Copyartwork</h4>
-        <p>Custom Core PHP service platform where customers upload images and submit requests for professional editing. It organizes the image-submission and service-request workflow into a straightforward online experience.</p>
-        <div class="tags"><span class="tag">Web Development</span><span class="tag">Core PHP</span><span class="tag">Services</span></div>
-        <div class="project-links"><a href="https://www.copyartwork.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> Visit Site</a></div>
-      </div>
-    </div>
-    <div class="project tilt reveal">
-      <div class="project-img"><img src="public/images/newsapp.png" alt="News Aggregate web app"></div>
+<div class="project"><div class="project-img"><img loading="lazy" src="public/images/newsapp.png" alt="News Aggregate web app"></div>
       <div class="project-body">
         <h3>News Update</h3>
         <h4>News Aggregate</h4>
@@ -551,17 +651,7 @@ footer span{color:var(--accent);}
         <div class="tags"><span class="tag">Web Development</span><span class="tag">Laravel</span><span class="tag">News APIs</span></div>
       </div>
     </div>
-    <div class="project tilt reveal">
-      <div class="project-img"><img src="public/images/healthwealth.png" alt="Health Wealth hospital platform"></div>
-      <div class="project-body">
-        <h3>Hospital Platform</h3>
-        <h4>Health Wealth</h4>
-        <p>Laravel-based healthcare platform that helps patients book appointments, explore doctor profiles, and access health services online. It centralizes essential patient-facing information and appointment workflows.</p>
-        <div class="tags"><span class="tag">Web Development</span><span class="tag">Laravel</span><span class="tag">Healthcare</span></div>
-      </div>
-    </div>
-    <div class="project tilt reveal">
-      <div class="project-img"><img src="public/images/book-ecommerce.png" alt="Buy Books e-commerce platform"></div>
+<div class="project"><div class="project-img"><img loading="lazy" src="public/images/book-ecommerce.png" alt="Buy Books e-commerce platform"></div>
       <div class="project-body">
         <h3>E-Commerce Platform</h3>
         <h4>Buy Books</h4>
@@ -569,219 +659,27 @@ footer span{color:var(--accent);}
         <div class="tags"><span class="tag">Web Development</span><span class="tag">Laravel</span><span class="tag">Vite.js</span></div>
       </div>
     </div>
-    <div class="project tilt reveal">
-      <div class="project-img"><img src="public/images/chatapp.png" alt="Chat application"></div>
-      <div class="project-body">
-        <h3>Chat Application</h3>
-        <h4>Chat App</h4>
-        <p>Real-time messaging application built with Laravel and Vue.js, enabling users to exchange instant messages in a responsive interface. It demonstrates a modern full-stack approach to live user communication.</p>
-        <div class="tags"><span class="tag">Web Development</span><span class="tag">Laravel</span><span class="tag">Vue.js</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+</div><button id="more" class="btn" aria-expanded="false">Show all 12 projects <i aria-hidden="true"><svg><use href="#ic-chevron-down"/></svg></i></button></section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <h2 class="section-title reveal">Get In <span>Touch</span></h2>
-  <p class="section-sub reveal">Let's build something amazing together</p>
-  <div class="contact-wrap">
+<section id="contact" class="block"><h2><small>/06</small>Let’s <em>talk</em></h2>
+<div class="contact-wrap">
     <div class="contact-info reveal">
-      <div class="info-item"><i class="fas fa-envelope"></i><div><h4>Email</h4><p><a href="mailto:prashantkumarr9837@gmail.com?subject=Project%20Inquiry%20from%20Portfolio">prashantkumarr9837@gmail.com</a></p></div></div>
-      <div class="info-item"><i class="fas fa-phone"></i><div><h4>Phone</h4><p><a href="tel:+917037729841">+91-7037729841</a></p></div></div>
-      <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><h4>Location</h4><p>Ghaziabad, Uttar Pradesh</p></div></div>
-      <div class="info-item"><i class="fab fa-github"></i><div><h4>GitHub</h4><p><a href="https://github.com/Prashant-kumar070" target="_blank" rel="noopener noreferrer">github.com/Prashant-kumar070</a></p></div></div>
-      <div class="info-item"><i class="fab fa-linkedin"></i><div><h4>LinkedIn</h4><p><a href="https://www.linkedin.com/in/prashant-kumar-740568224/" target="_blank" rel="noopener noreferrer">linkedin.com/in/prashant-kumar-740568224</a></p></div></div>
-      <div class="info-item"><i class="fab fa-gitlab"></i><div><h4>GitLab</h4><p><a href="https://gitlab.com/prashant_kumar0" target="_blank" rel="noopener noreferrer">gitlab.com/prashant_kumar0</a></p></div></div>
+      <div class="info-item"><i aria-hidden="true"><svg><use href="#ic-mail"/></svg></i><div><h4>Email</h4><p><a href="mailto:prashantkumarr9837@gmail.com?subject=Project%20Inquiry%20from%20Portfolio">prashantkumarr9837@gmail.com</a></p></div></div>
+      <div class="info-item"><i aria-hidden="true"><svg><use href="#ic-phone"/></svg></i><div><h4>Phone</h4><p><a href="tel:+917037729841">+91-7037729841</a></p></div></div>
+      <div class="info-item"><i aria-hidden="true"><svg><use href="#ic-github"/></svg></i><div><h4>GitHub</h4><p><a href="https://github.com/Prashant-kumar070" target="_blank" rel="noopener noreferrer">github.com/Prashant-kumar070</a></p></div></div>
+      <div class="info-item"><i aria-hidden="true"><svg><use href="#ic-linkedin"/></svg></i><div><h4>LinkedIn</h4><p><a href="https://www.linkedin.com/in/prashant-kumar-740568224/" target="_blank" rel="noopener noreferrer">linkedin.com/in/prashant-kumar-740568224</a></p></div></div>
+      <div class="info-item"><i aria-hidden="true"><svg><use href="#ic-gitlab"/></svg></i><div><h4>GitLab</h4><p><a href="https://gitlab.com/prashant_kumar0" target="_blank" rel="noopener noreferrer">gitlab.com/prashant_kumar0</a></p></div></div>
     </div>
-    <form class="reveal" id="contactForm" action="mailto:prashantkumarr9837@gmail.com" method="post" enctype="text/plain">
+    <form id="contactForm" action="contact.php" method="post">
       <div class="form-status" id="contactStatus" role="status" aria-live="polite"></div>
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <input type="text" name="subject" placeholder="Subject">
-      <textarea name="message" placeholder="Your Message" required></textarea>
-      <button type="submit" class="btn btn-primary" id="contactSubmit"><i class="fas fa-paper-plane"></i> <span>Send Message</span></button>
+      <input type="text" name="name" aria-label="Your Name" placeholder="Your Name" required>
+      <input type="email" name="email" aria-label="Your Email" placeholder="Your Email" required>
+      <input type="text" name="subject" aria-label="Subject" placeholder="Subject">
+      <textarea name="message" aria-label="Your Message" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn primary" id="contactSubmit"><i aria-hidden="true"><svg><use href="#ic-arrow-up-right"/></svg></i> <span>Send message</span></button>
     </form>
   </div>
 </section>
 
-<button class="top-btn" id="topBtn"><i class="fas fa-arrow-up"></i></button>
-
-<footer>
-  <p>© 2026 <span>Prashant Kumar</span> · Backend Developer</p>
-</footer>
-
-<script>
-/* ============ THEME TOGGLE ============ */
-const themeBtn=document.getElementById('themeBtn');
-const html=document.documentElement;
-const savedTheme=localStorage.getItem('theme')||'dark';
-html.setAttribute('data-theme',savedTheme);
-themeBtn.addEventListener('click',()=>{
-  const cur=html.getAttribute('data-theme');
-  const next=cur==='dark'?'light':'dark';
-  html.setAttribute('data-theme',next);
-  localStorage.setItem('theme',next);
-});
-
-/* ============ PARTICLES BACKGROUND ============ */
-const canvas=document.getElementById('particles');
-const ctx=canvas.getContext('2d');
-let particles=[];
-function resizeCanvas(){canvas.width=innerWidth;canvas.height=innerHeight;}
-resizeCanvas();
-addEventListener('resize',resizeCanvas);
-
-class Particle{
-  constructor(){
-    this.x=Math.random()*canvas.width;
-    this.y=Math.random()*canvas.height;
-    this.vx=(Math.random()-0.5)*0.4;
-    this.vy=(Math.random()-0.5)*0.4;
-    this.r=Math.random()*2+1;
-  }
-  update(){
-    this.x+=this.vx;this.y+=this.vy;
-    if(this.x<0||this.x>canvas.width)this.vx*=-1;
-    if(this.y<0||this.y>canvas.height)this.vy*=-1;
-  }
-  draw(){
-    const isDark=html.getAttribute('data-theme')==='dark';
-    ctx.fillStyle=isDark?'rgba(34,211,238,0.6)':'rgba(99,102,241,0.5)';
-    ctx.beginPath();
-    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
-    ctx.fill();
-  }
-}
-function initParticles(){
-  particles=[];
-  const count=innerWidth<768?40:90;
-  for(let i=0;i<count;i++)particles.push(new Particle());
-}
-initParticles();
-addEventListener('resize',initParticles);
-
-function connect(){
-  const isDark=html.getAttribute('data-theme')==='dark';
-  for(let i=0;i<particles.length;i++){
-    for(let j=i+1;j<particles.length;j++){
-      const dx=particles[i].x-particles[j].x;
-      const dy=particles[i].y-particles[j].y;
-      const d=Math.sqrt(dx*dx+dy*dy);
-      if(d<120){
-        ctx.strokeStyle=isDark?`rgba(99,102,241,${0.25*(1-d/120)})`:`rgba(99,102,241,${0.2*(1-d/120)})`;
-        ctx.lineWidth=1;
-        ctx.beginPath();
-        ctx.moveTo(particles[i].x,particles[i].y);
-        ctx.lineTo(particles[j].x,particles[j].y);
-        ctx.stroke();
-      }
-    }
-  }
-}
-function animate(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  particles.forEach(p=>{p.update();p.draw();});
-  connect();
-  requestAnimationFrame(animate);
-}
-animate();
-
-/* ============ 3D TILT EFFECT ============ */
-document.querySelectorAll('.tilt').forEach(el=>{
-  el.addEventListener('mousemove',e=>{
-    const rect=el.getBoundingClientRect();
-    const x=e.clientX-rect.left;
-    const y=e.clientY-rect.top;
-    const cx=rect.width/2;
-    const cy=rect.height/2;
-    const rotX=((y-cy)/cy)*-10;
-    const rotY=((x-cx)/cx)*10;
-    el.style.transform=`perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.03,1.03,1.03)`;
-  });
-  el.addEventListener('mouseleave',()=>{
-    el.style.transform='perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)';
-  });
-});
-
-/* ============ CUSTOM CURSOR ============ */
-const cursor=document.getElementById('cursor');
-document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX-10+'px';cursor.style.top=e.clientY-10+'px';});
-document.querySelectorAll('a,button,.skill,.skill-group,.project,.tl-card').forEach(el=>{
-  el.addEventListener('mouseenter',()=>cursor.classList.add('hover'));
-  el.addEventListener('mouseleave',()=>cursor.classList.remove('hover'));
-});
-
-/* ============ TYPING ANIMATION ============ */
-const words=['Backend Developer','PHP / Laravel Developer','Python / FastAPI Developer','RAG & LLM Integration','WordPress Developer','Node.js Developer','API Integration Specialist'];
-let wi=0,ci=0,deleting=false;
-const typed=document.getElementById('typed');
-function type(){
-  const word=words[wi];
-  typed.textContent=word.substring(0,ci);
-  if(!deleting && ci<word.length){ci++;setTimeout(type,100);}
-  else if(deleting && ci>0){ci--;setTimeout(type,50);}
-  else{deleting=!deleting;if(!deleting)wi=(wi+1)%words.length;setTimeout(type,1200);}
-}
-type();
-
-/* ============ CONTACT FORM ============ */
-const contactForm=document.getElementById('contactForm');
-if(contactForm){
-  contactForm.addEventListener('submit',e=>{
-    e.preventDefault();
-    const formData=new FormData(contactForm);
-    const name=String(formData.get('name')||'').trim();
-    const email=String(formData.get('email')||'').trim();
-    const subject=String(formData.get('subject')||'Portfolio Contact').trim()||'Portfolio Contact';
-    const message=String(formData.get('message')||'').trim();
-    const body=`Name: ${name}\nEmail: ${email}\n\n${message}`;
-    window.location.href=`mailto:prashantkumarr9837@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
-}
-
-/* ============ SCROLL REVEAL ============ */
-const reveals=document.querySelectorAll('.reveal');
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting) entry.target.classList.add('show');
-  });
-},{threshold:.08});
-reveals.forEach(el=>obs.observe(el));
-
-setTimeout(()=>{
-  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('show'));
-},1200);
-
-/* ============ ACTIVE NAV LINK ============ */
-const sections=document.querySelectorAll('section');
-const navLinks=document.querySelectorAll('.nav-links a');
-addEventListener('scroll',()=>{
-  let current='';
-  sections.forEach(section=>{
-    if(scrollY>=section.offsetTop-150) current=section.id;
-  });
-  navLinks.forEach(link=>{
-    link.classList.remove('active');
-    if(link.getAttribute('href')==='#'+current) link.classList.add('active');
-  });
-  const topBtn=document.getElementById('topBtn');
-  if(topBtn) topBtn.classList.toggle('show',scrollY>400);
-});
-
-/* ============ MOBILE MENU ============ */
-const menuBtn=document.getElementById('menuBtn');
-const navList=document.getElementById('navLinks');
-if(menuBtn && navList){
-  menuBtn.addEventListener('click',()=>navList.classList.toggle('show'));
-  navLinks.forEach(link=>link.addEventListener('click',()=>navList.classList.remove('show')));
-}
-
-/* ============ SCROLL TOP ============ */
-const topBtn=document.getElementById('topBtn');
-if(topBtn){
-  topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
-}
-</script>
-</body>
-</html>
+</div>
+</main><footer class="wrap">© 2026 Prashant Kumar<a href="#home">Back to top <i aria-hidden="true"><svg><use href="#ic-arrow-up"/></svg></i></a></footer></body></html>

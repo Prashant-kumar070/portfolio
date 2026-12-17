@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Project case study by Prashant Kumar.">
+  <title>Project — Prashant Kumar</title>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="case-study.css?v=b6233f9dcb">
+  <script defer src="case-studies.js?v=fa5c0d0610"></script>
+  <script defer src="case-study.js?v=d67a80fcea"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap bar" aria-label="Portfolio">
+      <a class="brand" href="index.html" aria-label="Prashant Kumar home">PK<span>.</span></a>
+      <a class="back" href="index.html#projects">← &nbsp; All projects</a>
+      <a class="button" href="index.html#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <div class="hero">
+        <div class="wrap lead">
+          <div>
+            <div class="label">Case study <span id="number"></span></div>
+            <h1 id="name"></h1>
+            <p id="kind"></p>
+            <p id="intro"></p>
+            <div class="actions" id="actions">
+              <a class="button" href="#overview">Read case study <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <button class="preview" aria-label="Enlarge project screenshot" aria-haspopup="dialog">
+            <img id="screen" alt="">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="wrap reading">
+        <nav class="contents" aria-label="Case study sections">
+          <div class="label">On this page</div>
+          <div id="links"></div>
+        </nav>
+        <div id="story"></div>
+      </div>
+    </article>
+    <nav class="wrap adjacent" aria-label="Browse projects">
+      <a id="previous"><span>← &nbsp; Previous project</span><strong></strong></a>
+      <a id="next"><span>Next project &nbsp; →</span><strong></strong></a>
+    </nav>
+  </main>
+  <footer class="wrap bar">
+    <span>© 2026 Prashant Kumar</span>
+    <a href="index.html#projects">All projects</a>
+  </footer>
+  <dialog aria-label="Project screenshot">
+    <button aria-label="Close screenshot">×</button>
+    <img alt="">
+  </dialog>
+</body>
+</html>
