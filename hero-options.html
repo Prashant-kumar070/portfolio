@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prashant Kumar · Hero previews</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden]{display:none!important}
+body{overflow-x:clip}
+.chooser{background:#181720;color:#ccc9db;display:flex;justify-content:center;gap:8px;padding:12px;flex-wrap:wrap}
+.chooser a{padding:8px 17px;border-radius:8px;font-size:13px;font-weight:650}
+.chooser a[aria-current]{background:#bbabfc;color:#141221}
+header{position:relative}
+.stage{position:relative;isolation:isolate;overflow:hidden}
+.stage .wrap{min-height:clamp(630px,77vh,840px);padding-block:64px}
+.stage h1{font-weight:600;letter-spacing:-.071em}
+.stage p{font-size:clamp(16px,1.27vw,19px);line-height:1.65;max-width:42ch}
+.stage .actions{margin-top:32px}
+.eyebrow{color:var(--accent);font:500 12px/1.5 monospace;letter-spacing:.12em;text-transform:uppercase}
+.editorial{text-align:center;background:radial-gradient(ellipse at 50% 115%,#9682ff25,transparent 62%)}
+.editorial .wrap{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.editorial h1{font-size:min(11.75vw,167px);margin:25px 0 32px}
+.editorial h1 em{white-space:nowrap}
+.editorial p{max-width:49ch;text-wrap:balance}
+.editorial strong{font-weight:600;color:var(--text)}
+.fan{position:absolute;width:37%;height:94%;top:3%;z-index:-1;fill:none;stroke:var(--accent);opacity:.48;mask-image:linear-gradient(90deg,black,transparent 94%)}
+.fan.left{left:0}
+.fan.right{right:0;transform:rotate(180deg)}
+.fan g{animation:swell 12s ease-in-out infinite alternate;transform-origin:center}
+@keyframes swell{to{transform:translateY(5%) scaleY(1.12)}}
+.metrics{display:flex;align-items:center;justify-content:space-around;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+.metrics b{display:inline-block;font-size:24px;color:var(--text);margin-right:10px;font-weight:600}
+.split{display:grid;grid-template-columns:44% 52%;gap:4%;align-items:center}
+.work{background:radial-gradient(ellipse 45% 75% at 77% 43%,#9780ff1e,transparent)}
+.work h1{font-size:min(7.4vw,108px);margin:24px 0}
+.work .eyebrow{display:flex;align-items:center;gap:12px}
+.work .eyebrow:before{content:'';width:30px;height:1px;background:currentColor}
+.showcase{position:relative}
+.frame{display:grid;place-items:center;aspect-ratio:1.35;position:relative;isolation:isolate;border-radius:20px;background:linear-gradient(135deg,#d9d2ff,#a58fe8 70%,#7060b3);overflow:hidden}
+.frame:before{content:"";position:absolute;inset:-30%;background:repeating-radial-gradient(ellipse at 8% 100%,transparent 0 18px,#fff4 19px,transparent 20px);z-index:-1}
+.frame img{position:absolute;max-width:86%;max-height:83%;border-radius:10px;box-shadow:0 20px 46px #1d134c4d;transition:transform .5s}
+.frame:hover img{transform:scale(1.04)}
+.fig{display:flex;align-items:center;justify-content:space-between;margin:20px 0 0;gap:12px}
+.fig a{font-size:21px;font-weight:650;letter-spacing:-.035em}
+.fig small{display:block;margin:0 0 4px;font-size:11px;letter-spacing:.1em}
+.arrows{display:flex;gap:8px}
+.arrows button{border-radius:50%;border:1px solid var(--line);width:44px;height:44px;justify-content:center;font-size:21px}
+.arrows button:hover{border-color:var(--accent)}
+.arch h1{font-size:min(7.7vw,114px)}
+.arch h3{margin-bottom:14px}
+.arch{background:radial-gradient(ellipse at 80% 45%,#7e65df18,transparent 57%)}
+.diagram{position:relative;isolation:isolate}
+.diagram:before{content:"";position:absolute;inset:-22px;background:radial-gradient(var(--muted) .72px, transparent 1px) 0 0/16px 16px;mask-image:radial-gradient(black,transparent 76%);opacity:.36;z-index:-1}
+.graph{position:relative;aspect-ratio:560/340;margin:18px 0}
+.graph>svg{width:100%;position:absolute;inset:0;stroke:var(--accent);fill:none;stroke-width:1.3}
+.graph .route{opacity:.35}
+.graph .signal{stroke-dasharray:5 95;stroke-width:3;stroke-linecap:round;animation:packetflow 3.2s linear infinite}
+@keyframes packetflow{to{stroke-dashoffset:-100}}
+.node{position:absolute;transform:translate(-50%,-50%);justify-content:center;flex-direction:column;gap:8px;width:24%;aspect-ratio:1.24;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--panel);border-radius:15px;font-size:clamp(12px,1.1vw,16px);font-weight:650;box-shadow:0 9px 24px #09061410}
+.node svg{width:32%;height:35%;fill:currentColor;color:var(--accent)}
+.node[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.node[aria-pressed=true] svg{color:inherit}
+.node:hover{border-color:var(--accent)}
+.detail{border-top:1px solid var(--line);padding-top:18px;min-height:115px}
+.detail p{font-size:15px;max-width:58ch;margin-top:6px}
+.detail a{font-weight:700}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:96%;margin:9vh auto}
+.compare a{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block}
+.compare a:hover{border-color:var(--accent)}
+.compare iframe{border:0;width:1360px;height:880px;display:block;pointer-events:none}
+.compare span{display:block;padding:16px;font-size:15px;font-weight:650;color:var(--accent);background:var(--panel)}
+@media(max-width:900px){
+ .compare{grid-template-columns:1fr;max-width:680px;margin:22px auto}
+ .split{grid-template-columns:1fr;gap:42px}
+ .stage .wrap{min-height:0;padding-block:48px}
+ .stage h1{font-size:clamp(52px,13vw,94px)}
+ .editorial .wrap{min-height:64vh}
+ .editorial h1{font-size:18vw}
+ .editorial h1 em{display:block}
+ .metrics{text-align:center;font-size:12px}
+ .metrics b{display:block;margin:0}
+ .chooser{gap:2px;padding:8px 4px}
+ .chooser a{padding:7px 9px;font-size:12px}
+ .diagram,.showcase{width:100%;max-width:560px;margin:auto}
+ .node{gap:3px;font-size:clamp(10px,2.7vw,15px)}
+ .node svg{height:38%}
+}
+@media(max-width:400px){.stage .actions{gap:7px}.stage .btn{padding:0 12px;font-size:12px}.chooser a{padding:6px}.fig a{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="chooser" aria-label="Preview options">
+<a href="?view=all">Compare</a><a href="?view=1">01 Editorial</a><a href="?view=2">02 Projects</a><a href="?view=3">03 Architecture</a>
+</div>
+<div id="previews">
+<section class="stage editorial" hidden>
+  <svg viewBox="0 0 500 680" preserveAspectRatio="none" class="fan left" aria-hidden="true"><g></g></svg>
+  <div class="wrap">
+    <div class="status">Available for work</div>
+    <h1>Prashant <em>Kumar.</em></h1>
+    <p><strong>Backend developer</strong> building APIs, AI tools and web applications with Laravel and Python.</p>
+    <div class="actions"></div>
+  </div>
+</section>
+<section class="stage work" hidden>
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Prashant Kumar</div>
+      <h1>Backend<br><em>developer.</em></h1>
+      <p>I build the systems behind real products, from AI website builders to mobile payments and order tracking.</p>
+      <div class="actions"></div>
+    </div>
+    <div class="showcase">
+      <a class="frame"><img alt=""></a>
+      <div class="fig">
+        <div aria-live="polite"><small></small><a></a></div>
+        <div class="arrows"><button aria-label="Previous project">←</button><button aria-label="Next project">→</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="stage arch" hidden>
+  <div class="wrap split">
+    <div>
+      <div class="status">Available for work</div>
+      <h1>Prashant<br><em>Kumar.</em></h1>
+      <h3>Backend Developer</h3>
+      <p>I build APIs and AI applications with Laravel and Python. Here’s how my document assistant answers a question.</p>
+      <div class="actions"></div>
+    </div>
+    <div class="diagram">
+      <div class="eyebrow">Inside the RAG Document Assistant</div>
+      <div class="graph">
+        <svg viewBox="0 0 560 340" aria-hidden="true">
+          <defs><path id="flow" pathLength="100" d="M75 86 H250 Q280 86 280 116 V224 Q280 254 310 254 H485 M280 86 H485 M75 254 H280"/></defs>
+          <use class="route" href="#flow"/><use class="signal" href="#flow"/>
+        </svg>
+      </div>
+      <div class="detail" aria-live="polite">
+        <a href="project.html?project=rag-document-assistant"></a>
+        <p></p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="metrics wrap"><span><b>3+</b> Years in backend</span><span><b>12</b> Projects</span><span><b>9</b> Case studies</span></div>
+</div>
+<script>
+const q = selector => document.querySelector(selector);
+const params = new URLSearchParams(location.search);
+const view = Number(params.get('view'));
+const embedded = params.has('embed');
+if(embedded) q('.chooser').hidden=true;
+const choice = [1,2,3].includes(view) ? view : 0;
+q('.chooser').children[choice].setAttribute('aria-current','page');
+function compare(){
+  const grid=q('#previews');
+  grid.className='compare';
+  grid.replaceChildren();
+  ['Editorial','Projects','Architecture'].forEach((title,i)=>{
+    const card=document.createElement('a');
+    card.href='?view='+(i+1);
+    card.innerHTML='<span>0'+(i+1)+' &nbsp; '+title+' ↗</span><iframe tabindex="-1" title="'+title+'" src="?view='+(i+1)+'&embed"></iframe>';
+    grid.append(card);
+    const frame=card.querySelector('iframe');
+    new ResizeObserver(()=>frame.style.zoom=card.clientWidth/1360).observe(card);
+  });
+}
+async function preview(){
+  const home = new DOMParser().parseFromString(await (await fetch('index.html')).text(),'text/html');
+  const header=home.querySelector('header');
+  document.body.prepend(home.querySelector('body > svg'));
+  q('#previews').before(header);
+  header.querySelectorAll('a').forEach(link=>link.setAttribute('href','index.html'+link.hash));
+  q('#theme').onclick=()=>document.documentElement.classList.toggle('light');
+  q('#menu').onclick=()=>q('#menu').setAttribute('aria-expanded',q('#links').classList.toggle('open'));
+  const stage=document.querySelectorAll('.stage')[choice-1];
+  stage.hidden=false;
+  const actions=home.querySelector('.intro .actions');
+  actions.querySelector('a').href='index.html#projects';
+  stage.querySelector('.actions').replaceWith(actions);
+  if(choice===1){
+    const fan=q('.fan');
+    for(let i=0;i<54;i++){
+      const t=i/53;
+      fan.querySelector('g').insertAdjacentHTML('beforeend','<path d="M-15 '+(45+t*560)+' C'+(110+t*340)+' '+(550-t*620)+' '+(50+t*230)+' '+(630-t*480)+' 520 '+(680-t*50)+'"/>');
+    }
+    const right=fan.cloneNode(true);
+    right.classList.replace('left','right');
+    stage.append(right);
+  }
+  if(choice===2){
+    const cards=[...home.querySelectorAll('.project:has(h4 a)')];
+    let index=0;
+    function show(step){
+      index=(index+step+cards.length)%cards.length;
+      const card=cards[index], link=card.querySelector('h4 a');
+      q('.frame img').src=card.querySelector('img').src;
+      q('.frame img').alt=card.querySelector('img').alt;
+      q('.fig small').textContent='CASE STUDY 0'+(index+1)+' / 09';
+      q('.fig a').textContent=link.textContent.trim()+' ↗';
+      q('.fig a').href=q('.frame').href=link.href;
+    }
+    q('.arrows').firstChild.onclick=()=>show(-1);
+    q('.arrows').lastChild.onclick=()=>show(1);
+    show(0);
+  }
+  if(choice===3){
+    const nodes=[
+      ['mail','Question',75,86,'The chat interface sends a question about an uploaded PDF or DOCX file.'],
+      ['fastapi','FastAPI',280,86,'FastAPI authenticates the request and coordinates retrieval and answer generation.'],
+      ['postgresql','pgvector',485,86,'PostgreSQL uses pgvector to find passages with similar meaning to the question.'],
+      ['python','Python',75,254,'Background jobs split the uploaded document into passages and create embeddings.'],
+      ['ai','LLM',280,254,'The language model uses the retrieved passages to compose an answer.'],
+      ['clipboard','Citations',485,254,'Readers can trace the answer to specific passages in the source document.']
+    ];
+    nodes.forEach(([id,name,x,y,detail],i)=>{
+      const node=document.createElement('button');
+      node.className='node';
+      node.style.left=x/5.6+'%';
+      node.style.top=y/3.4+'%';
+      node.innerHTML='<svg aria-hidden="true"><use href="#ic-'+id+'"/></svg>'+name;
+      node.onclick=()=>{
+        document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',n===node));
+        q('.detail a').textContent=name+' ↗';
+        q('.detail p').textContent=detail;
+      };
+      q('.graph').append(node);
+      node.setAttribute('aria-pressed','false');
+      if(i===1)node.click();
+    });
+  }
+}
+if(choice)preview();else compare();
+</script>
+</body></html>
