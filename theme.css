@@ -1,0 +1,19 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0b10;
+  --text: #f5f4fa;
+  --muted: #aaa9b8;
+  --line: #292832;
+  --accent: #bbabfc;
+  --panel: #13131b;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #faf9ff;
+  --text: #171523;
+  --muted: #545268;
+  --line: #dcd9eb;
+  --accent: #6550aa;
+  --panel: white;
+}
+::selection {background: var(--accent); color: var(--bg)}
