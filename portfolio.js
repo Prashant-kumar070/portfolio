@@ -11,13 +11,15 @@ if (contactForm) {
     status.textContent = '';
     status.className = 'form-status';
     try {
-      const response = await fetch(contactForm.action, {
+      const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+      const endpoint = local ? 'contact.php' : contactForm.action;
+      const response = await fetch(endpoint, {
         method: 'POST',
-        body: new FormData(contactForm),
-        headers: { Accept: 'application/json' }
+        body: new URLSearchParams(new FormData(contactForm)),
+        headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.message);
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data) throw new Error(data?.message || 'Message service is unavailable. Please email me directly.');
       status.textContent = data.message;
       status.className = 'form-status success';
       contactForm.reset();
